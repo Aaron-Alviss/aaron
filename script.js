@@ -14,6 +14,7 @@ const totalScans = document.getElementById('totalScans');
 const diseasesDetected = document.getElementById('diseasesDetected');
 const recentImages = document.getElementById('recentImages');
 const historyBody = document.getElementById('historyBody');
+const dropzone = document.getElementById('dropzone');
 
 let stream = null;
 let selectedBlob = null;
@@ -21,22 +22,25 @@ let selectedBlob = null;
 async function openCameraStream() {
   try {
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-      alert('Votre navigateur ne prend pas en charge la caméra.');
+      alert('Votre navigateur ne prend pas en charge la camera.');
       return;
     }
 
     stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false });
     video.srcObject = stream;
     video.classList.remove('hidden');
+
+    const placeholder = document.querySelector('.camera-placeholder');
+    if (placeholder) placeholder.classList.add('hidden');
   } catch (error) {
-    console.error('Erreur ouverture caméra', error);
-    alert('Impossible d’accéder à la caméra. Vérifiez les permissions.');
+    console.error('Erreur ouverture camera', error);
+    alert('Impossible d\'acceder a la camera. Verifiez les permissions.');
   }
 }
 
 function captureFromCamera() {
   if (!stream) {
-    alert('Veuillez d’abord ouvrir la caméra.');
+    alert('Veuillez d\'abord ouvrir la camera.');
     return;
   }
 
@@ -49,9 +53,9 @@ function captureFromCamera() {
     if (!blob) return;
     selectedBlob = blob;
     previewImage.src = URL.createObjectURL(blob);
-    previewImage.alt = 'Image capturée';
-    previewWrapper.classList.add('has-preview');
-    previewWrapper.querySelector('span')?.classList.add('hidden');
+    previewImage.alt = 'Image capturee';
+    const emptyEl = previewWrapper.querySelector('.preview-empty');
+    if (emptyEl) emptyEl.classList.add('hidden');
     previewImage.classList.remove('hidden');
     enableAnalyze();
   }, 'image/jpeg');
@@ -65,13 +69,14 @@ function handleFileUpload(event) {
   const file = event.target.files[0];
   if (!file) return;
   if (!file.type.startsWith('image/')) {
-    alert('Veuillez sélectionner une image valide.');
+    alert('Veuillez selectionner une image valide.');
     return;
   }
   selectedBlob = file;
   previewImage.src = URL.createObjectURL(file);
-  previewImage.alt = 'Image importée';
-  previewWrapper.querySelector('span')?.classList.add('hidden');
+  previewImage.alt = 'Image importee';
+  const emptyEl = previewWrapper.querySelector('.preview-empty');
+  if (emptyEl) emptyEl.classList.add('hidden');
   previewImage.classList.remove('hidden');
   enableAnalyze();
 }
@@ -113,7 +118,7 @@ function showError(message) {
 
 async function analyzeImage() {
   if (!selectedBlob) {
-    showError('Sélectionnez une image avant de lancer l’analyse.');
+    showError('Selectionnez une image avant de lancer l\'analyse.');
     return;
   }
 
@@ -128,14 +133,14 @@ async function analyzeImage() {
     });
     const result = await response.json();
     if (!response.ok) {
-      showError(result.error || 'Erreur pendant l’analyse.');
+      showError(result.error || 'Erreur pendant l\'analyse.');
       return;
     }
     showResult(result);
     await refreshDashboard();
   } catch (error) {
     console.error(error);
-    showError('Erreur serveur. Veuillez réessayer plus tard.');
+    showError('Erreur serveur. Veuillez reessayer plus tard.');
   } finally {
     hideLoader();
   }
@@ -150,7 +155,7 @@ async function refreshDashboard() {
     recentImages.textContent = data.recentImages.length;
 
     if (data.history.length === 0) {
-      historyBody.innerHTML = '<tr><td colspan="4">Aucun scan effectué pour le moment.</td></tr>';
+      historyBody.innerHTML = '<tr><td colspan="4" class="empty-row">Aucun scan effectue pour le moment.</td></tr>';
       return;
     }
 
@@ -171,7 +176,7 @@ async function refreshDashboard() {
 
 adminToggle.addEventListener('click', () => {
   dashboardPanel.classList.toggle('hidden');
-  adminToggle.textContent = dashboardPanel.classList.contains('hidden') ? 'Voir le tableau de bord' : 'Masquer le tableau de bord';
+  adminToggle.querySelector('span').textContent = dashboardPanel.classList.contains('hidden') ? 'Tableau de bord' : 'Masquer';
 });
 
 openCamera.addEventListener('click', openCameraStream);
@@ -180,6 +185,37 @@ pickFileButton.addEventListener('click', openFilePicker);
 document.getElementById('uploadImage').addEventListener('click', openFilePicker);
 fileInput.addEventListener('change', handleFileUpload);
 analyzeButton.addEventListener('click', analyzeImage);
+
+if (dropzone) {
+  dropzone.addEventListener('click', (e) => {
+    if (e.target === pickFileButton || pickFileButton.contains(e.target)) return;
+    openFilePicker();
+  });
+
+  dropzone.addEventListener('dragover', (e) => {
+    e.preventDefault();
+    dropzone.classList.add('drag-over');
+  });
+
+  dropzone.addEventListener('dragleave', () => {
+    dropzone.classList.remove('drag-over');
+  });
+
+  dropzone.addEventListener('drop', (e) => {
+    e.preventDefault();
+    dropzone.classList.remove('drag-over');
+    const file = e.dataTransfer.files[0];
+    if (file && file.type.startsWith('image/')) {
+      selectedBlob = file;
+      previewImage.src = URL.createObjectURL(file);
+      previewImage.alt = 'Image importee';
+      const emptyEl = previewWrapper.querySelector('.preview-empty');
+      if (emptyEl) emptyEl.classList.add('hidden');
+      previewImage.classList.remove('hidden');
+      enableAnalyze();
+    }
+  });
+}
 
 window.addEventListener('load', () => {
   refreshDashboard();
