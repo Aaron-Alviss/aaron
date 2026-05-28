@@ -3,113 +3,220 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="FlowerScan AI – Détection intelligente des maladies des fleurs et plantes grâce à l'intelligence artificielle." />
+  <meta name="theme-color" content="#1a7a3a" />
   <title>FlowerScan AI</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/lucide-static@latest/font/lucide.min.css" rel="stylesheet" />
   <link href="style.css" rel="stylesheet" />
 </head>
 <body>
   <div class="page-shell">
+
+    <!-- Header -->
     <header class="topbar">
       <div class="brand">
-        <div class="brand-mark">🌿</div>
+        <div class="brand-mark">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 20h10"/>
+            <path d="M10 20c5.5-2.5.8-6.4 3-10"/>
+            <path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/>
+            <path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/>
+          </svg>
+        </div>
         <div>
           <h1>FlowerScan AI</h1>
-          <p>Détection intelligente des maladies des fleurs et plantes.</p>
+          <p>Diagnostic intelligent des plantes</p>
         </div>
       </div>
-      <button id="adminToggle" class="button button-secondary">Voir le tableau de bord</button>
+      <nav class="topbar-nav">
+        <button id="adminToggle" class="button button-ghost">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          <span>Tableau de bord</span>
+        </button>
+      </nav>
     </header>
 
     <main>
+
+      <!-- Hero Section -->
       <section class="hero-panel">
         <div class="hero-copy">
-          <span class="eyebrow">Analyse visuelle avancée</span>
-          <h2>Scannez une fleur ou une feuille et obtenez un diagnostic rapide.</h2>
-          <p>FlowerScan AI utilise la caméra, l’upload mobile/desktop et un modèle d’IA Keras pour détecter l’état des plantes.</p>
+          <span class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            Analyse visuelle avancée
+          </span>
+          <h2>Scannez vos plantes,<br/>détectez les maladies <em>instantanément</em>.</h2>
+          <p>Utilisez votre caméra ou importez une photo. Notre IA analyse l'image et fournit un diagnostic en quelques secondes.</p>
           <div class="hero-actions">
-            <button id="openCamera" class="button button-primary">Ouvrir la caméra</button>
-            <button id="uploadImage" class="button button-secondary">Importer une image</button>
+            <button id="openCamera" class="button button-primary">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+              Ouvrir la caméra
+            </button>
+            <button id="uploadImage" class="button button-secondary">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              Importer une image
+            </button>
           </div>
         </div>
-        <div class="hero-card">
-          <div class="status-pill">Prêt à analyser</div>
-          <div class="hero-stat">
-            <strong>5</strong>
-            <span>classes de maladies</span>
+        <div class="hero-visual">
+          <div class="hero-card glass">
+            <div class="status-pill pulse">
+              <span class="status-dot"></span>
+              Prêt à analyser
+            </div>
+            <div class="hero-stats">
+              <div class="hero-stat">
+                <strong>5</strong>
+                <span>Classes de maladies</span>
+              </div>
+              <div class="hero-stat">
+                <strong>IA</strong>
+                <span>Modèle Keras</span>
+              </div>
+              <div class="hero-stat">
+                <strong>100%</strong>
+                <span>Responsive</span>
+              </div>
+            </div>
           </div>
-          <div class="hero-stat">
-            <strong>Responsive</strong>
-            <span>Mobile & Desktop</span>
-          </div>
-          <div class="hero-stat">
-            <strong>Interface</strong>
-            <span>Moderne et fluide</span>
+          <div class="hero-decoration">
+            <div class="deco-circle deco-circle-1"></div>
+            <div class="deco-circle deco-circle-2"></div>
+            <div class="deco-circle deco-circle-3"></div>
           </div>
         </div>
       </section>
 
+      <!-- Scan Section -->
       <section class="scan-panel">
         <div class="panel-header">
           <div>
-            <h3>Système de scan</h3>
+            <h3>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+              Système de scan
+            </h3>
             <p>Capturez depuis la webcam ou importez une image existante.</p>
           </div>
         </div>
 
         <div class="scan-grid">
+          <!-- Camera Card -->
           <div class="card camera-card">
-            <div class="card-title">Caméra en direct</div>
-            <video id="video" autoplay playsinline muted></video>
-            <button id="captureButton" class="button button-primary">Capturer une photo</button>
+            <div class="card-header">
+              <div class="card-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+              </div>
+              <div class="card-title">Caméra en direct</div>
+            </div>
+            <div class="camera-preview">
+              <video id="video" autoplay playsinline muted></video>
+              <div class="camera-placeholder">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                <span>Cliquez pour activer</span>
+              </div>
+            </div>
+            <button id="captureButton" class="button button-primary button-block">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></svg>
+              Capturer
+            </button>
           </div>
 
-          <div class="card upload-card">
-            <div class="card-title">Importer une image</div>
+          <!-- Upload Card -->
+          <div class="card upload-card" id="dropZone">
+            <div class="card-header">
+              <div class="card-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              </div>
+              <div class="card-title">Importer une image</div>
+            </div>
             <input id="fileInput" type="file" accept="image/*" hidden />
-            <button id="pickFileButton" class="button button-outline">Choisir un fichier</button>
-            <div class="upload-hint">JPG, PNG ou JPEG</div>
+            <div class="drop-area" id="dropArea">
+              <div class="drop-icon">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              </div>
+              <p class="drop-text">Glissez-déposez votre image ici</p>
+              <span class="drop-or">ou</span>
+              <button id="pickFileButton" class="button button-outline">Choisir un fichier</button>
+              <span class="upload-hint">JPG, PNG ou JPEG — max 8 Mo</span>
+            </div>
           </div>
 
+          <!-- Preview Card -->
           <div class="card preview-card">
-            <div class="card-title">Aperçu avant analyse</div>
+            <div class="card-header">
+              <div class="card-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              </div>
+              <div class="card-title">Aperçu</div>
+            </div>
             <div class="image-preview" id="previewWrapper">
-              <span>Aucune image sélectionnée</span>
+              <div class="preview-placeholder">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                <span>Aucune image sélectionnée</span>
+              </div>
               <img id="previewImage" alt="Prévisualisation" class="hidden" />
             </div>
-            <button id="analyzeButton" class="button button-primary disabled" disabled>Analyser l’image</button>
+            <button id="analyzeButton" class="button button-primary button-block disabled" disabled>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+              Analyser l'image
+            </button>
           </div>
         </div>
       </section>
 
+      <!-- Result Section -->
       <section class="result-panel" aria-live="polite">
         <div class="result-card">
           <div class="result-header">
-            <h3>Résultat de l’analyse</h3>
-            <span class="result-tag">Cette application ne remplace pas un expert agricole.</span>
+            <h3>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              Résultat de l'analyse
+            </h3>
+            <span class="result-tag">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+              Ne remplace pas un expert agricole
+            </span>
           </div>
           <div class="result-body" id="resultBody">
-            <p class="hint">Commencez par capturer ou importer une image pour obtenir un diagnostic.</p>
+            <div class="result-empty">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+              <p>Capturez ou importez une image pour obtenir un diagnostic.</p>
+            </div>
           </div>
         </div>
       </section>
 
+      <!-- Dashboard Section -->
       <section class="dashboard-panel hidden" id="dashboardPanel">
         <div class="dashboard-header">
-          <h3>Tableau de bord admin</h3>
-          <p>Historique des scans, tendances des maladies et dernières images.</p>
+          <h3>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            Tableau de bord
+          </h3>
+          <p>Historique des scans, tendances et images récentes.</p>
         </div>
         <div class="dashboard-grid">
           <div class="stat-card">
+            <div class="stat-icon stat-icon-scans">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            </div>
             <span class="stat-label">Scans totaux</span>
             <strong id="totalScans">0</strong>
           </div>
           <div class="stat-card">
+            <div class="stat-icon stat-icon-diseases">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            </div>
             <span class="stat-label">Maladies détectées</span>
             <strong id="diseasesDetected">0</strong>
           </div>
           <div class="stat-card">
+            <div class="stat-icon stat-icon-images">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            </div>
             <span class="stat-label">Images récentes</span>
             <strong id="recentImages">0</strong>
           </div>
@@ -120,18 +227,25 @@
               <tr><th>Date</th><th>Diagnostic</th><th>Confiance</th><th>Image</th></tr>
             </thead>
             <tbody id="historyBody">
-              <tr><td colspan="4">Aucun scan effectué pour le moment.</td></tr>
+              <tr><td colspan="4" class="empty-row">Aucun scan effectué pour le moment.</td></tr>
             </tbody>
           </table>
         </div>
       </section>
     </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>&copy; 2026 FlowerScan AI &mdash; Diagnostic intelligent des plantes</p>
+    </footer>
   </div>
 
+  <!-- Loader Overlay -->
   <div class="loader-overlay hidden" id="loader">
-    <div class="loader-card">
+    <div class="loader-card glass">
       <div class="spinner"></div>
-      <p>Analyse en cours… Merci de patienter.</p>
+      <p>Analyse en cours&hellip;</p>
+      <span class="loader-hint">Notre IA examine votre image</span>
     </div>
   </div>
 
